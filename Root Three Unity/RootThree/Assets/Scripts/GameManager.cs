@@ -9,7 +9,7 @@ public class GameManager : MonoBehaviour
     //Enemy stuff
     [SerializeField]
     EnemyData TheEnemyData;
-    EnemyManager EnMan;
+    public EnemyManager EnMan;
 
     //Player stuff
     [SerializeField]

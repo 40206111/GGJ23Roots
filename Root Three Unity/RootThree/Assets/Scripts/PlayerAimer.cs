@@ -74,23 +74,7 @@ public class PlayerAimer : MonoBehaviour
                     Timer -= ReAimTime;
                 }
 
-                EnemyMover[] enemies = FindObjectsByType<EnemyMover>(FindObjectsSortMode.None);
-                float highest = Mathf.Cos(Mathf.Deg2Rad * AimAssistDegrees);
-                EnemyMover chosen = null;
-                foreach (EnemyMover e in enemies)
-                {
-                    if (e.GetIsRooted || e.GetIsSpawnFalling)
-                    {
-                        continue;
-                    }
-                    Vector3 toE = (e.transform.position - transform.position).normalized;
-                    float testDot = Vector3.Dot(toE, aimDir);
-                    if (testDot > highest)
-                    {
-                        highest = testDot;
-                        chosen = e;
-                    }
-                }
+                EnemyMover chosen = BasicTargetting();
                 if (chosen != null)
                 {
                     Reticule.gameObject.SetActive(true);
@@ -123,6 +107,30 @@ public class PlayerAimer : MonoBehaviour
         }
     }
 
+    EnemyMover BasicTargetting()
+    {
+        List<EnemyMover> enemies = GameManager.Instance.EnMan.ActiveEnemies;
+
+        float highest = Mathf.Cos(Mathf.Deg2Rad * AimAssistDegrees);
+        EnemyMover chosen = null;
+
+        foreach (EnemyMover e in enemies)
+        {
+            if (e.GetIsRooted || e.GetIsSpawnFalling)
+            {
+                continue;
+            }
+            Vector3 toE = (e.transform.position - transform.position).normalized;
+            float testDot = Vector3.Dot(toE, aimDir);
+            if (testDot > highest)
+            {
+                highest = testDot;
+                chosen = e;
+            }
+        }
+
+        return chosen;
+    }
     public void HideReticule()
     {
         Reticule.parent = null;
